@@ -847,6 +847,39 @@
     <!-- VIEW 1: HOME WORKOUT TRACKER -->
     <div id="viewHome">
       <!-- STREAK VUURTJE BANNER -->
+      <div class="streak-banner" id="homeStreakBanner">
+        <div class="streak-flame-box">
+          <div id="homeStreakFlameIcon">
+            <svg class="streak-svg-icon" viewBox="0 0 64 64">
+              <defs>
+                <linearGradient id="flameGradient" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" style="stop-color:#ff4500;stop-opacity:1" />
+                  <stop offset="50%" style="stop-color:#ff9500;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#ffcc00;stop-opacity:1" />
+                </linearGradient>
+                <filter id="flameGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              <path d="M32 4c-2 4-4 8-6 12-1 2-2 4-2 6 0 3 2 5 4 6 1-2 2-4 2-6 0-2 1-4 2-6 1 2 2 4 2 6 0 2-1 4-2 6-1-2-2-4-2-6 0-2 1-4 2-6 2 4 4 8 6 12 0 4-2 8-4 10-2 2-4 2-6 2-8 0-14-4-20-12 2 4 4 8 6 12 1 2 2 4 2 6 0 2-1 4-2 6 2-4 4-8 6-12 0-4-2-8-4-10 2 2 4 4 6 6 2 2 4 2 6 2 8 0 14-4 20-12z" fill="url(#flameGradient)" filter="url(#flameGlow)">
+                <animate attributeName="d" dur="1.5s" repeatCount="indefinite" values="M32 4c-2 4-4 8-6 12-1 2-2 4-2 6 0 3 2 5 4 6 1-2 2-4 2-6 0-2 1-4 2-6 1 2 2 4 2 6 0 2-1 4-2 6-1-2-2-4-2-6 0-2 1-4 2-6 2 4 4 8 6 12 0 4-2 8-4 10-2 2-4 2-6 2-8 0-14-4-20-12 2 4 4 8 6 12 1 2 2 4 2 6 0 2-1 4-2 6 2-4 4-8 6-12 0-4-2-8-4-10 2 2 4 4 6 6 2 2 4 2 6 2 8 0 14-4 20-12z;M32 6c-2 4-4 7-5 11-1 2-2 4-2 6 0 3 2 5 4 6 1-2 2-4 2-6 0-2 1-4 2-6 1 2 2 4 2 6 0 2-1 4-2 6-1-2-2-4-2-6 0-2 1-4 2-6 2 4 4 7 5 11 0 4-2 7-4 9-2 2-4 2-6 2-8 0-13-4-19-11 2 4 4 7 5 11 1 2 2 4 2 6 0 2-1 4-2 6 2-4 4-7 5-11 0-4-2-7-4-9 2 2 4 4 5 6 2 2 4 2 6 2 8 0 13-4 19-11z;M32 4c-2 4-4 8-6 12-1 2-2 4-2 6 0 3 2 5 4 6 1-2 2-4 2-6 0-2 1-4 2-6 1 2 2 4 2 6 0 2-1 4-2 6-1-2-2-4-2-6 0-2 1-4 2-6 2 4 4 8 6 12 0 4-2 8-4 10-2 2-4 2-6 2-8 0-14-4-20-12 2 4 4 8 6 12 1 2 2 4 2 6 0 2-1 4-2 6 2-4 4-8 6-12 0-4-2-8-4-10 2 2 4 4 6 6 2 2 4 2 6 2 8 0 14-4 20-12z"/>
+              </path>
+            </svg>
+          </div>
+          <div>
+            <div style="display:flex; align-items:baseline; gap:6px;">
+              <span class="streak-num" id="homeStreakCount">0</span>
+              <span class="streak-title">Dagen Streak</span>
+            </div>
+            <div class="streak-sub" id="homeStreakSub">Train vandaag om je streak vast te houden!</div>
+          </div>
+        </div>
+      </div>
+
       <!-- WORKOUT TIMER & SESSIE CONTROLS -->
       <div class="session-card">
         <div class="session-top">
@@ -2225,40 +2258,6 @@
     }
 
     if (subEl) subEl.textContent = subText;
-
-    // Update milestone vlammen
-    updateStreakMilestones();
-  }
-
-  function updateStreakMilestones() {
-    const row = document.getElementById('streakMilestonesRow');
-    if (!row) return;
-
-    const milestones = [
-      { days: 10,    color: '#ff9500', label: '10' },
-      { days: 30,    color: '#ff453a', label: '30' },
-      { days: 100,   color: '#ff3b30', label: '100' },
-      { days: 300,   color: '#eab308', label: '300' },
-      { days: 500,   color: '#ec4899', label: '500' },
-      { days: 1000,  color: '#a855f7', label: '1K' },
-      { days: 2000,  color: '#38bdf8', label: '2K' },
-      { days: 10000, color: '#ffffff', label: '10K' },
-    ];
-
-    row.innerHTML = '';
-    milestones.forEach(m => {
-      const reached = currentStreak >= m.days;
-      const el = document.createElement('div');
-      el.title = `${m.days} dagen`;
-      el.style.cssText = `display:inline-flex; flex-direction:column; align-items:center; gap:1px; opacity:${reached ? '1' : '0.28'}; transition:opacity 0.3s;`;
-      el.innerHTML = `
-        <svg viewBox="0 0 24 24" style="width:14px;height:14px;${reached ? `filter:drop-shadow(0 0 4px ${m.color});` : 'filter:grayscale(1);'}">
-          <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.61 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z" fill="${reached ? m.color : '#64748b'}"/>
-        </svg>
-        <span style="font-size:7px; font-weight:800; color:${reached ? m.color : 'var(--text-mut)'}; line-height:1;">${m.label}</span>
-      `;
-      row.appendChild(el);
-    });
   }
 
   // HELPER OM VORIGE LOGS VOOR EEN OEFENING OP TE HALEN
