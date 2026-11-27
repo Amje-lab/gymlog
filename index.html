@@ -174,7 +174,7 @@
       animation: subtleGlow 6s ease-in-out infinite;
     }
     .streak-flame-box { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
-    .streak-svg-icon { width: 42px; height: 42px; flex-shrink: 0; transition: transform 0.3s; filter: drop-shadow(0 0 10px rgba(255, 149, 0, 0.5)); }
+    .streak-svg-icon { width: 48px; height: 48px; flex-shrink: 0; transition: transform 0.3s; filter: drop-shadow(0 0 12px rgba(255, 149, 0, 0.6)); }
     .streak-num { font-size: 28px; font-weight: 900; color: #ffffff; line-height: 1; text-shadow: 0 0 20px rgba(255, 149, 0, 0.4); }
     .streak-title { font-size: 13px; font-weight: 800; color: #ff9500; text-transform: uppercase; letter-spacing: 0.06em; }
     .streak-sub { font-size: 12px; color: var(--text-sec); font-weight: 600; }
@@ -853,20 +853,22 @@
             <svg class="streak-svg-icon" viewBox="0 0 64 64">
               <defs>
                 <linearGradient id="flameGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-                  <stop offset="0%" style="stop-color:#ff4500;stop-opacity:1" />
-                  <stop offset="50%" style="stop-color:#ff9500;stop-opacity:1" />
-                  <stop offset="100%" style="stop-color:#ffcc00;stop-opacity:1" />
+                  <stop offset="0%" style="stop-color:#ff0044;stop-opacity:1" />
+                  <stop offset="40%" style="stop-color:#ff6600;stop-opacity:1" />
+                  <stop offset="70%" style="stop-color:#ffcc00;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#ffffff;stop-opacity:1" />
                 </linearGradient>
-                <filter id="flameGlow" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <filter id="flameGlow" x="-100%" y="-100%" width="300%" height="300%">
+                  <feGaussianBlur stdDeviation="5" result="coloredBlur"/>
                   <feMerge>
                     <feMergeNode in="coloredBlur"/>
                     <feMergeNode in="SourceGraphic"/>
                   </feMerge>
                 </filter>
               </defs>
-              <path d="M32 4c-2 4-4 8-6 12-1 2-2 4-2 6 0 3 2 5 4 6 1-2 2-4 2-6 0-2 1-4 2-6 1 2 2 4 2 6 0 2-1 4-2 6-1-2-2-4-2-6 0-2 1-4 2-6 2 4 4 8 6 12 0 4-2 8-4 10-2 2-4 2-6 2-8 0-14-4-20-12 2 4 4 8 6 12 1 2 2 4 2 6 0 2-1 4-2 6 2-4 4-8 6-12 0-4-2-8-4-10 2 2 4 4 6 6 2 2 4 2 6 2 8 0 14-4 20-12z" fill="url(#flameGradient)" filter="url(#flameGlow)">
-                <animate attributeName="d" dur="1.5s" repeatCount="indefinite" values="M32 4c-2 4-4 8-6 12-1 2-2 4-2 6 0 3 2 5 4 6 1-2 2-4 2-6 0-2 1-4 2-6 1 2 2 4 2 6 0 2-1 4-2 6-1-2-2-4-2-6 0-2 1-4 2-6 2 4 4 8 6 12 0 4-2 8-4 10-2 2-4 2-6 2-8 0-14-4-20-12 2 4 4 8 6 12 1 2 2 4 2 6 0 2-1 4-2 6 2-4 4-8 6-12 0-4-2-8-4-10 2 2 4 4 6 6 2 2 4 2 6 2 8 0 14-4 20-12z;M32 6c-2 4-4 7-5 11-1 2-2 4-2 6 0 3 2 5 4 6 1-2 2-4 2-6 0-2 1-4 2-6 1 2 2 4 2 6 0 2-1 4-2 6-1-2-2-4-2-6 0-2 1-4 2-6 2 4 4 7 5 11 0 4-2 7-4 9-2 2-4 2-6 2-8 0-13-4-19-11 2 4 4 7 5 11 1 2 2 4 2 6 0 2-1 4-2 6 2-4 4-7 5-11 0-4-2-7-4-9 2 2 4 4 5 6 2 2 4 2 6 2 8 0 13-4 19-11z;M32 4c-2 4-4 8-6 12-1 2-2 4-2 6 0 3 2 5 4 6 1-2 2-4 2-6 0-2 1-4 2-6 1 2 2 4 2 6 0 2-1 4-2 6-1-2-2-4-2-6 0-2 1-4 2-6 2 4 4 8 6 12 0 4-2 8-4 10-2 2-4 2-6 2-8 0-14-4-20-12 2 4 4 8 6 12 1 2 2 4 2 6 0 2-1 4-2 6 2-4 4-8 6-12 0-4-2-8-4-10 2 2 4 4 6 6 2 2 4 2 6 2 8 0 14-4 20-12z"/>
+              <path d="M32 2c-3 5-6 10-8 16-2 3-3 6-3 9 0 4 3 7 6 9 2-3 3-6 3-9 0-3 2-6 3-9 2 3 3 6 3 9 0 3-2 6-3 9-2-3-3-6-3-9 0-3 2-6 3-9 3 5 6 10 8 16 0 5-3 10-6 12-3 3-6 3-9 3-12 0-18-6-26-16 3 5 6 10 8 16 2 3 3 6 3 9 0 3-2 6-3 9 3-5 6-10 8-16 0-5-3-10-6-12 3 3 6 6 8 9 3 3 6 3 9 3 12 0 18-6 26-16z" fill="url(#flameGradient)" filter="url(#flameGlow)">
+                <animate attributeName="d" dur="0.8s" repeatCount="indefinite" values="M32 2c-3 5-6 10-8 16-2 3-3 6-3 9 0 4 3 7 6 9 2-3 3-6 3-9 0-3 2-6 3-9 2 3 3 6 3 9 0 3-2 6-3 9-2-3-3-6-3-9 0-3 2-6 3-9 3 5 6 10 8 16 0 5-3 10-6 12-3 3-6 3-9 3-12 0-18-6-26-16 3 5 6 10 8 16 2 3 3 6 3 9 0 3-2 6-3 9 3-5 6-10 8-16 0-5-3-10-6-12 3 3 6 6 8 9 3 3 6 3 9 3 12 0 18-6 26-16z;M30 3c-3 5-5 9-7 15-2 3-3 6-3 9 0 4 3 7 6 9 2-3 3-6 3-9 0-3 2-6 3-9 2 3 3 6 3 9 0 3-2 6-3 9-2-3-3-6-3-9 0-3 2-6 3-9 3 5 5 9 7 15 0 5-3 9-6 11-3 3-6 3-9 3-12 0-17-6-25-15 3 5 5 9 7 15 2 3 3 6 3 9 0 3-2 6-3 9 3-5 5-9 7-15 0-5-3-9-6-11 3 3 6 6 7 9 3 3 6 3 9 3 12 0 17-6 25-15z;M34 2c-3 5-6 10-8 16-2 3-3 6-3 9 0 4 3 7 6 9 2-3 3-6 3-9 0-3 2-6 3-9 2 3 3 6 3 9 0 3-2 6-3 9-2-3-3-6-3-9 0-3 2-6 3-9 3 5 6 10 8 16 0 5-3 10-6 12-3 3-6 3-9 3-12 0-18-6-26-16 3 5 6 10 8 16 2 3 3 6 3 9 0 3-2 6-3 9 3-5 6-10 8-16 0-5-3-10-6-12 3 3 6 6 8 9 3 3 6 3 9 3 12 0 18-6 26-16z;M32 2c-3 5-6 10-8 16-2 3-3 6-3 9 0 4 3 7 6 9 2-3 3-6 3-9 0-3 2-6 3-9 2 3 3 6 3 9 0 3-2 6-3 9-2-3-3-6-3-9 0-3 2-6 3-9 3 5 6 10 8 16 0 5-3 10-6 12-3 3-6 3-9 3-12 0-18-6-26-16 3 5 6 10 8 16 2 3 3 6 3 9 0 3-2 6-3 9 3-5 6-10 8-16 0-5-3-10-6-12 3 3 6 6 8 9 3 3 6 3 9 3 12 0 18-6 26-16z"/>
+                <animate attributeName="opacity" dur="0.4s" repeatCount="indefinite" values="1;0.85;1"/>
               </path>
             </svg>
           </div>
@@ -1047,7 +1049,7 @@
           <!-- VOORKANT SLOT -->
           <div id="frontPhotoSlot" class="progress-photo-slot" onclick="document.getElementById('frontPhotoInput').click()">
             <div id="frontPhotoContent" class="progress-photo-inner">
-              <img src="./anatomie-spieren2.jpg" alt="Anatomie" style="width:100%; height:100%; object-fit:contain; filter:grayscale(100%); opacity:0.6;" />
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Anterior%20View%20of%20Muscles.jpg?width=800" alt="Anatomie" style="width:100%; height:100%; object-fit:contain; filter:grayscale(100%); opacity:0.6;" />
               <div class="photo-slot-label">FOTO 1 (VOORKANT)</div>
               <div class="photo-slot-hint">Tik om te uploaden</div>
             </div>
@@ -1055,7 +1057,7 @@
           <!-- ACHTERKANT SLOT -->
           <div id="backPhotoSlot" class="progress-photo-slot" onclick="document.getElementById('backPhotoInput').click()">
             <div id="backPhotoContent" class="progress-photo-inner">
-              <img src="./anatomie-spieren2.jpg" alt="Anatomie" style="width:100%; height:100%; object-fit:contain; filter:grayscale(100%); opacity:0.6;" />
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Posterior%20View%20of%20Muscles.jpg?width=800" alt="Anatomie" style="width:100%; height:100%; object-fit:contain; filter:grayscale(100%); opacity:0.6;" />
               <div class="photo-slot-label">FOTO 2 (ACHTER/ZIJKANT)</div>
               <div class="photo-slot-hint">Tik om te uploaden</div>
             </div>
@@ -2627,7 +2629,7 @@
     { minKg: 0, maxKg: 20, options: [
       { name: "een pasgeboren baby", weightKg: 3.5, emoji: "👶", photo: "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&auto=format&fit=crop", desc: "Nog een beginneling - maar iedereen start ergens!" },
       { name: "een huiskat", weightKg: 4, emoji: "🐱", photo: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800&auto=format&fit=crop", desc: "Lekker op dreef. Je tilde een complete poes!" },
-      { name: "een bowlingbal", weightKg: 7, emoji: "🎳", photo: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&auto=format&fit=crop", desc: "Een perfecte strike aan volume vandaag!" },
+      { name: "een bowlingbal", weightKg: 7, emoji: "🎳", photo: "https://images.unsplash.com/photo-1606046604972-77cc76aee944?w=800&auto=format&fit=crop", desc: "Een perfecte strike aan volume vandaag!" },
       { name: "een chihuahua", weightKg: 3, emoji: "🐕", photo: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=800&auto=format&fit=crop", desc: "Klein maar dapper - net als jouw eerste sessie!" },
       { name: "een watermeloen", weightKg: 9, emoji: "🍉", photo: "https://images.unsplash.com/photo-1568909344668-6f14a07b56a0?w=800&auto=format&fit=crop", desc: "Je tilde een flinke watermeloen aan volume!" },
       { name: "een standaard dumbbell set", weightKg: 15, emoji: "🏋️", photo: "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?w=800&auto=format&fit=crop", desc: "Een volledige beginner dumbbell set opgetild!" },
@@ -2646,7 +2648,7 @@
     ]},
     { minKg: 60, maxKg: 120, options: [
       { name: "een cheetah", weightKg: 60, emoji: "🐆", photo: "https://images.unsplash.com/photo-1534177616072-ef7dc120449d?w=800&auto=format&fit=crop", desc: "Explosieve snelheid en spierkracht gecombineerd!" },
-      { name: "een motorfiets", weightKg: 85, emoji: "🏍️", photo: "https://images.unsplash.com/photo-1558618047-f4e40d82f31b?w=800&auto=format&fit=crop", desc: "Je tilde vandaag een complete motorfiets aan volume!" },
+      { name: "een motorfiets", weightKg: 85, emoji: "🏍️", photo: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=800&auto=format&fit=crop", desc: "Je tilde vandaag een complete motorfiets aan volume!" },
       { name: "een professioneel bokser", weightKg: 90, emoji: "🥊", photo: "https://images.unsplash.com/photo-1548690312-e3b507d8c110?w=800&auto=format&fit=crop", desc: "Zwaargewicht klasse bereikt in volume!" },
       { name: "een panda", weightKg: 100, emoji: "🐼", photo: "https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=800&auto=format&fit=crop", desc: "Bamboe-panda opgetild. Zeldzaam en sterk!" },
       { name: "een gemiddelde man", weightKg: 80, emoji: "🧑", photo: "https://images.unsplash.com/photo-1533227268428-f9ed0900fb3b?w=800&auto=format&fit=crop", desc: "Een complete volwassen persoon opgetild. Legend!" },
@@ -2659,10 +2661,10 @@
       { name: "een grand piano", weightKg: 220, emoji: "🎹", photo: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=800&auto=format&fit=crop", desc: "Je tilde een complete vleugelpiano - indrukwekkend!" },
       { name: "een grote ijskast", weightKg: 130, emoji: "🧊", photo: "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=800&auto=format&fit=crop", desc: "Je tilde letterlijk een koelkast aan volume!" },
       { name: "een grote tijger", weightKg: 200, emoji: "🐯", photo: "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=800&auto=format&fit=crop", desc: "Een Bengaalse tijger opgetild. Gevaarlijk goed bezig!" },
-      { name: "een oud telefooncel", weightKg: 200, emoji: "📞", photo: "https://images.unsplash.com/photo-1558595977-73fc1c62f4e9?w=800&auto=format&fit=crop", desc: "Klassieke telefooncel aan volume - ring ring!" },
-      { name: "een motorscooter plus bestuurder", weightKg: 150, emoji: "🛵", photo: "https://images.unsplash.com/photo-1558618047-f4e40d82f31b?w=800&auto=format&fit=crop", desc: "Scooter plus rijder compleet opgetild - vroom!" },
-      { name: "een grizzly beer cub", weightKg: 135, emoji: "🐻", photo: "https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?w=800&auto=format&fit=crop", desc: "Jonge grizzly opgetild. Mama beer is niet blij, maar jij wel!" },
-      { name: "een professionele pokertafel", weightKg: 160, emoji: "♠️", photo: "https://images.unsplash.com/photo-1601370552761-8a3b2ab81f56?w=800&auto=format&fit=crop", desc: "Chips op tafel - nice volume!" },
+      { name: "een oud telefooncel", weightKg: 200, emoji: "📞", photo: "https://images.unsplash.com/photo-1533669955142-6a73332af4db?w=800&auto=format&fit=crop", desc: "Klassieke telefooncel aan volume - ring ring!" },
+      { name: "een motorscooter plus bestuurder", weightKg: 150, emoji: "🛵", photo: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&auto=format&fit=crop", desc: "Scooter plus rijder compleet opgetild - vroom!" },
+      { name: "een grizzly beer cub", weightKg: 135, emoji: "🐻", photo: "https://images.unsplash.com/photo-1504198458649-3128b932f49e?w=800&auto=format&fit=crop", desc: "Jonge grizzly opgetild. Mama beer is niet blij, maar jij wel!" },
+      { name: "een professionele pokertafel", weightKg: 160, emoji: "♠️", photo: "https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=800&auto=format&fit=crop", desc: "Chips op tafel - nice volume!" },
     ]},
     { minKg: 250, maxKg: 500, options: [
       { name: "een zilverrug gorilla", weightKg: 200, emoji: "🦍", photo: "https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?w=800&auto=format&fit=crop", desc: "Puur spierweefsel. Jij bent vandaag de gorilla." },
@@ -2670,21 +2672,21 @@
       { name: "een grote kluis", weightKg: 350, emoji: "🔐", photo: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800&auto=format&fit=crop", desc: "Bankkluis aan volume - jij steelt de show!" },
       { name: "een zeeleeuw", weightKg: 300, emoji: "🦭", photo: "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=800&auto=format&fit=crop", desc: "Zeeleeuw gewicht aan volume getild. Geef maar een klap!" },
       { name: "een motorboot propeller", weightKg: 300, emoji: "⚓", photo: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=800&auto=format&fit=crop", desc: "Scheepsgewicht getild - aanmeren en klaar!" },
-      { name: "een piano plus pianist", weightKg: 300, emoji: "🎹", photo: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=800&auto=format&fit=crop", desc: "Piano en speler samen opgetild. Bravo maestro!" },
-      { name: "een zebra", weightKg: 380, emoji: "🦓", photo: "https://images.unsplash.com/photo-1570456114025-5b498a1e2af5?w=800&auto=format&fit=crop", desc: "Gestreepte krachtpatser opgetild - uniek!" },
+      { name: "een piano plus pianist", weightKg: 300, emoji: "🎹", photo: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&auto=format&fit=crop", desc: "Piano en speler samen opgetild. Bravo maestro!" },
+      { name: "een zebra", weightKg: 380, emoji: "🦓", photo: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&auto=format&fit=crop", desc: "Gestreepte krachtpatser opgetild - uniek!" },
       { name: "drie complete drumkits", weightKg: 300, emoji: "🥁", photo: "https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=800&auto=format&fit=crop", desc: "Drie complete drumkits opgetild - beat hard!" },
-      { name: "een elektrische step (x20)", weightKg: 260, emoji: "🛴", photo: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&auto=format&fit=crop", desc: "Twintig elektrische steps - stadsverkeer aan volume!" },
+      { name: "een elektrische step (x20)", weightKg: 260, emoji: "🛴", photo: "https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?w=800&auto=format&fit=crop", desc: "Twintig elektrische steps - stadsverkeer aan volume!" },
     ]},
     { minKg: 500, maxKg: 900, options: [
-      { name: "een grizzly beer", weightKg: 400, emoji: "🐻", photo: "https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?w=800&auto=format&fit=crop", desc: "Massief, dominant en niet te stoppen - net zoals jij!" },
+      { name: "een grizzly beer", weightKg: 400, emoji: "🐻", photo: "https://images.unsplash.com/photo-1504006833117-8886a355efbf?w=800&auto=format&fit=crop", desc: "Massief, dominant en niet te stoppen - net zoals jij!" },
       { name: "een gemiddelde aanhanger", weightKg: 750, emoji: "🚛", photo: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&auto=format&fit=crop", desc: "Je trok een complete aanhanger aan volume!" },
       { name: "een kameel", weightKg: 600, emoji: "🐪", photo: "https://images.unsplash.com/photo-1501706362039-c06b2d715385?w=800&auto=format&fit=crop", desc: "Woestijnkoning opgetild - geen bult nodig, jij hebt spieren!" },
-      { name: "een ATM-automaat", weightKg: 800, emoji: "🏧", photo: "https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=800&auto=format&fit=crop", desc: "Geldautomaat aan volume getild. Rijkdom in kilo's!" },
+      { name: "een ATM-automaat", weightKg: 800, emoji: "🏧", photo: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&auto=format&fit=crop", desc: "Geldautomaat aan volume getild. Rijkdom in kilo's!" },
       { name: "een strandkiosk", weightKg: 600, emoji: "🏖️", photo: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop", desc: "Complete strandkiosk opgetild - snacks voor iedereen!" },
-      { name: "een wijnvat vol", weightKg: 600, emoji: "🍷", photo: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=800&auto=format&fit=crop", desc: "Compleet eikenhouten wijnvat aan volume. Op jouw gezondheid!" },
+      { name: "een wijnvat vol", weightKg: 600, emoji: "🍷", photo: "https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?w=800&auto=format&fit=crop", desc: "Compleet eikenhouten wijnvat aan volume. Op jouw gezondheid!" },
       { name: "een Fiat 500 leeg", weightKg: 850, emoji: "🚗", photo: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=800&auto=format&fit=crop", desc: "Bijna een Fiat 500 aan volume - Italiaans niveau!" },
-      { name: "een sportscooter plus lading", weightKg: 700, emoji: "🏍️", photo: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=800&auto=format&fit=crop", desc: "Sportmotor aan volume - vol gas!" },
-      { name: "een grote museumbeeldhouwwerk", weightKg: 600, emoji: "🗿", photo: "https://images.unsplash.com/photo-1565619624098-cf947f71ee8e?w=800&auto=format&fit=crop", desc: "Moai-stijl beeldhouwwerk opgetild. Paaseiland vibe!" },
+      { name: "een sportscooter plus lading", weightKg: 700, emoji: "🏍️", photo: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&auto=format&fit=crop", desc: "Sportmotor aan volume - vol gas!" },
+      { name: "een grote museumbeeldhouwwerk", weightKg: 600, emoji: "🗿", photo: "https://images.unsplash.com/photo-1526772662000-3f88f10405ff?w=800&auto=format&fit=crop", desc: "Moai-stijl beeldhouwwerk opgetild. Paaseiland vibe!" },
     ]},
     { minKg: 900, maxKg: 1500, options: [
       { name: "een Amerikaanse bizon", weightKg: 1000, emoji: "🦬", photo: "https://images.unsplash.com/photo-1579613832125-5d34a13ffe2a?w=800&auto=format&fit=crop", desc: "Een ton aan pure spierkracht verplaatst!" },
@@ -2692,8 +2694,8 @@
       { name: "een paard", weightKg: 500, emoji: "🐎", photo: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=800&auto=format&fit=crop", desc: "Paardenkrachten in je spieren. Letterlijk." },
       { name: "een mini tractor", weightKg: 1200, emoji: "🚜", photo: "https://images.unsplash.com/photo-1500395235658-f87dff62cbf3?w=800&auto=format&fit=crop", desc: "Boerenwerk-niveau volume - de akker is van jou!" },
       { name: "een saltwater krokodil", weightKg: 1000, emoji: "🐊", photo: "https://images.unsplash.com/photo-1580777361964-27e9cdd2f838?w=800&auto=format&fit=crop", desc: "Grootste reptielen roofdier opgetild - bek dicht, volume open!" },
-      { name: "een automatische kassa x10", weightKg: 1000, emoji: "🛒", photo: "https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=800&auto=format&fit=crop", desc: "Tien zelfscankassa's aan volume. Altijd een kassabon bij!" },
-      { name: "zes jet ski's", weightKg: 900, emoji: "🚤", photo: "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=800&auto=format&fit=crop", desc: "Zes jetski's aan volume - full throttle!" },
+      { name: "een automatische kassa x10", weightKg: 1000, emoji: "🛒", photo: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&auto=format&fit=crop", desc: "Tien zelfscankassa's aan volume. Altijd een kassabon bij!" },
+      { name: "zes jet ski's", weightKg: 900, emoji: "🚤", photo: "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=800&auto=format&fit=crop&q=85", desc: "Zes jetski's aan volume - full throttle!" },
       { name: "een concert versterker setup", weightKg: 950, emoji: "🎸", photo: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&auto=format&fit=crop", desc: "Complete concert-PA aan volume - KABOEL!" },
     ]},
     { minKg: 1500, maxKg: 2500, options: [
@@ -2704,21 +2706,21 @@
       { name: "een kleine zeilboot", weightKg: 1500, emoji: "⛵", photo: "https://images.unsplash.com/photo-1500514966906-fe245eea9344?w=800&auto=format&fit=crop", desc: "Je zeilt op volle wind met dit volume!" },
       { name: "een gepantserde geldwagen", weightKg: 2000, emoji: "🚐", photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&auto=format&fit=crop", desc: "Gepantserd geldtransport aan volume - onbreekbaar!" },
       { name: "een tapijt voor Dubai Mall", weightKg: 1600, emoji: "🏛️", photo: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&auto=format&fit=crop", desc: "Luxe paleis-tapijt aan volume. Koninklijk!" },
-      { name: "drie paarden", weightKg: 1800, emoji: "🐎", photo: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=800&auto=format&fit=crop", desc: "Drie volledige paarden aan volume. Galoppeer naar de top!" },
+      { name: "drie paarden", weightKg: 1800, emoji: "🐎", photo: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=800&auto=format&fit=crop&q=85", desc: "Drie volledige paarden aan volume. Galoppeer naar de top!" },
     ]},
     { minKg: 2500, maxKg: 4000, options: [
       { name: "een nijlpaard", weightKg: 3000, emoji: "🦛", photo: "https://images.unsplash.com/photo-1568454537842-d933259bb258?w=800&auto=format&fit=crop", desc: "De gevaarlijkste gigant van het water verslagen!" },
-      { name: "een Robinson R22 helikopter", weightKg: 1800, emoji: "🚁", photo: "https://images.unsplash.com/photo-1534430480872-3498386e7856?w=800&auto=format&fit=crop", desc: "Een complete helikopter van de grond getild!" },
+      { name: "een Robinson R22 helikopter", weightKg: 1800, emoji: "🚁", photo: "https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?w=800&auto=format&fit=crop", desc: "Een complete helikopter van de grond getild!" },
       { name: "een Land Rover Defender", weightKg: 2200, emoji: "🚙", photo: "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=800&auto=format&fit=crop", desc: "Off-road beest van een volume sessie!" },
-      { name: "een walrus", weightKg: 1700, emoji: "🦭", photo: "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=800&auto=format&fit=crop", desc: "Zware zee-goliath met slagtanden - jij wint!" },
-      { name: "een mini graafmachine", weightKg: 3000, emoji: "🏗️", photo: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&auto=format&fit=crop", desc: "Complete mini-graafmachine aan volume. Grond verzet!" },
+      { name: "een walrus", weightKg: 1700, emoji: "🦭", photo: "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=800&auto=format&fit=crop", desc: "Zware zee-goliath met slagtanden - jij wint!" },
+      { name: "een mini graafmachine", weightKg: 3000, emoji: "🏗️", photo: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&auto=format&fit=crop", desc: "Complete mini-graafmachine aan volume. Grond verzet!" },
       { name: "een complete houten schuur", weightKg: 2800, emoji: "🏚️", photo: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=800&auto=format&fit=crop", desc: "Volledige houten schuur aan volume - doe maar af!" },
-      { name: "een gepantserde stalen kluis", weightKg: 2800, emoji: "🔐", photo: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800&auto=format&fit=crop", desc: "Geen kluis is zwaar genoeg voor jouw kracht!" },
+      { name: "een gepantserde stalen kluis", weightKg: 2800, emoji: "🔐", photo: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&auto=format&fit=crop", desc: "Geen kluis is zwaar genoeg voor jouw kracht!" },
       { name: "twintig straatlampen", weightKg: 3000, emoji: "🏙️", photo: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&auto=format&fit=crop", desc: "Twintig complete straatlampen aan volume - je verlicht de wereld!" },
     ]},
     { minKg: 4000, maxKg: 6000, options: [
       { name: "een Aziatische olifant", weightKg: 4500, emoji: "🐘", photo: "https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=800&auto=format&fit=crop", desc: "Enorme power en uithoudingsvermogen - jij en de olifant zijn broers!" },
-      { name: "een Robinson R44 helikopter", weightKg: 4600, emoji: "🚁", photo: "https://images.unsplash.com/photo-1534430480872-3498386e7856?w=800&auto=format&fit=crop", desc: "Een volledige passagiers-helikopter opgetild. Letterlijk." },
+      { name: "een Robinson R44 helikopter", weightKg: 4600, emoji: "🚁", photo: "https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=800&auto=format&fit=crop", desc: "Een volledige passagiers-helikopter opgetild. Letterlijk." },
       { name: "een zeilboot 20 voet", weightKg: 5000, emoji: "⛵", photo: "https://images.unsplash.com/photo-1500514966906-fe245eea9344?w=800&auto=format&fit=crop", desc: "Je zeilt over de top van dit volume!" },
       { name: "een complete caravan", weightKg: 4000, emoji: "🚐", photo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&auto=format&fit=crop", desc: "Volledige caravan voor een vakantie aan volume!" },
       { name: "een kleine brandweerauto", weightKg: 5500, emoji: "🚒", photo: "https://images.unsplash.com/photo-1559060017-445fb9722f2a?w=800&auto=format&fit=crop", desc: "Brandweerauto aan volume - jij blust elke training!" },
@@ -2729,7 +2731,7 @@
     { minKg: 6000, maxKg: 10000, options: [
       { name: "een Afrikaanse savanne olifant", weightKg: 6000, emoji: "🐘", photo: "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=800&auto=format&fit=crop", desc: "Het grootste landzoogdier ter wereld aan volume getild!" },
       { name: "een gepantserde Humvee", weightKg: 5900, emoji: "🪖", photo: "https://images.unsplash.com/photo-1562564055-71e051d33c19?w=800&auto=format&fit=crop", desc: "Militair voertuig met volledig bepakking getild!" },
-      { name: "een speedboot 40 voet", weightKg: 7500, emoji: "🚤", photo: "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=800&auto=format&fit=crop", desc: "Een professionele racespeedboot. Volle snelheid vooruit!" },
+      { name: "een speedboot 40 voet", weightKg: 7500, emoji: "🚤", photo: "https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?w=800&auto=format&fit=crop", desc: "Een professionele racespeedboot. Volle snelheid vooruit!" },
       { name: "een Tyrannosaurus Rex", weightKg: 8000, emoji: "🦖", photo: "https://images.unsplash.com/photo-1559715745-e1b33a271c8f?w=800&auto=format&fit=crop", desc: "Apex-predator volume. T-Rex heeft respect voor jou." },
       { name: "een vol zwembad", weightKg: 9000, emoji: "🏊", photo: "https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=800&auto=format&fit=crop", desc: "Een vol zwembad aan volume - duik erin!" },
       { name: "drie SUV's", weightKg: 7500, emoji: "🚙", photo: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&auto=format&fit=crop", desc: "Drie complete SUV's aan volume getild. Parkeer maar!" },
@@ -2742,25 +2744,25 @@
       { name: "een wolharige mammoet", weightKg: 12000, emoji: "🦣", photo: "https://images.unsplash.com/photo-1559715745-e1b33a271c8f?w=800&auto=format&fit=crop", desc: "Prehistorische ijskrijger aan volume getild!" },
       { name: "een kleine vissersboot", weightKg: 12000, emoji: "⛵", photo: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=800&auto=format&fit=crop", desc: "Vissersboot aan volume - de vangst van de dag!" },
       { name: "een stalen brugdeel", weightKg: 18000, emoji: "🌉", photo: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&auto=format&fit=crop", desc: "Bruggenieursgewicht aan volume - bouwen maar!" },
-      { name: "zes giraffen", weightKg: 12000, emoji: "🦒", photo: "https://images.unsplash.com/photo-1547721064-da6cfb341d50?w=800&auto=format&fit=crop", desc: "Zes complete giraffen aan volume. Uitstekend!" },
+      { name: "zes giraffen", weightKg: 12000, emoji: "🦒", photo: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=800&auto=format&fit=crop&q=90", desc: "Zes complete giraffen aan volume. Uitstekend!" },
       { name: "een houten VOC-schip sectie", weightKg: 15000, emoji: "⚓", photo: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=800&auto=format&fit=crop", desc: "VOC-schip aan volume - piraten hebben respect voor jou!" },
-      { name: "een compleet rolcoaster-wagen", weightKg: 10000, emoji: "🎢", photo: "https://images.unsplash.com/photo-1531721891414-491fca51dfd0?w=800&auto=format&fit=crop", desc: "Achtbaan-wagen aan volume. Je gaat alle kanten op!" },
+      { name: "een compleet rolcoaster-wagen", weightKg: 10000, emoji: "🎢", photo: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=800&auto=format&fit=crop", desc: "Achtbaan-wagen aan volume. Je gaat alle kanten op!" },
     ]},
     { minKg: 20000, maxKg: 40000, options: [
       { name: "een Boeing 737 onderstel", weightKg: 28000, emoji: "✈️", photo: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&auto=format&fit=crop", desc: "Je tilde letterlijk een vliegtuig onderdeel!" },
       { name: "een mammoet vrachtwagen", weightKg: 25000, emoji: "🚛", photo: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&auto=format&fit=crop", desc: "Enorme vrachtauto aan volume getild - de weg is van jou!" },
-      { name: "een zware kraanarm", weightKg: 35000, emoji: "🏗️", photo: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&auto=format&fit=crop", desc: "Je bent de kraan en het gewicht tegelijk!" },
+      { name: "een zware kraanarm", weightKg: 35000, emoji: "🏗️", photo: "https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=800&auto=format&fit=crop", desc: "Je bent de kraan en het gewicht tegelijk!" },
       { name: "een complete treinstel", weightKg: 30000, emoji: "🚄", photo: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=800&auto=format&fit=crop", desc: "Twee treinwaggons aan volume. Je rijdt door!" },
       { name: "een megalodon", weightKg: 30000, emoji: "🦈", photo: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&auto=format&fit=crop", desc: "Uitgestorven zee-gigant aan volume. Niemand stopt jou!" },
       { name: "twintig olifanten", weightKg: 40000, emoji: "🐘", photo: "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=800&auto=format&fit=crop", desc: "Twintig complete olifanten aan volume. Savanne-god!" },
       { name: "een complete brandweertruck", weightKg: 20000, emoji: "🚒", photo: "https://images.unsplash.com/photo-1559060017-445fb9722f2a?w=800&auto=format&fit=crop", desc: "Volledige brandweerauto aan volume. Helden tillen zwaar!" },
-      { name: "een Seaking helikopter", weightKg: 9750, emoji: "🚁", photo: "https://images.unsplash.com/photo-1534430480872-3498386e7856?w=800&auto=format&fit=crop", desc: "Zware reddingshelikopter aan volume - levensreddend sterk!" },
+      { name: "een Seaking helikopter", weightKg: 9750, emoji: "🚁", photo: "https://images.unsplash.com/photo-1529074963764-98f45c47344b?w=800&auto=format&fit=crop", desc: "Zware reddingshelikopter aan volume - levensreddend sterk!" },
     ]},
     { minKg: 40000, maxKg: 80000, options: [
       { name: "een Boeing 737 leeg", weightKg: 44000, emoji: "✈️", photo: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&auto=format&fit=crop", desc: "Je tilde vandaag een compleet leeg vliegtuig. Opstijgen!" },
       { name: "een bultrug walvis", weightKg: 36000, emoji: "🐋", photo: "https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=800&auto=format&fit=crop", desc: "Oceaan-kolos verslagen - ongelofelijk volume!" },
       { name: "een Falcon 9 eerste trap", weightKg: 70000, emoji: "🚀", photo: "https://images.unsplash.com/photo-1516849841032-87cbac4d88f7?w=800&auto=format&fit=crop", desc: "Raketwetenschap is niks vergeleken bij jouw volume!" },
-      { name: "vijf gevechtstanks", weightKg: 50000, emoji: "🪖", photo: "https://images.unsplash.com/photo-1576670159805-381a1e83e8e3?w=800&auto=format&fit=crop", desc: "Vijf complete gevechtstanks aan volume. Legercommandant!" },
+      { name: "vijf gevechtstanks", weightKg: 50000, emoji: "🪖", photo: "https://images.unsplash.com/photo-1542259009477-d625272157b7?w=800&auto=format&fit=crop", desc: "Vijf complete gevechtstanks aan volume. Legercommandant!" },
       { name: "een historische stoombrug sectie", weightKg: 60000, emoji: "🌉", photo: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&auto=format&fit=crop", desc: "Bruggen bouwen met spieren - letterlijk." },
       { name: "een Brachiosaurus", weightKg: 58000, emoji: "🦕", photo: "https://images.unsplash.com/photo-1559715745-e1b33a271c8f?w=800&auto=format&fit=crop", desc: "Torenhoge dinosaurus gigant aan volume!" },
       { name: "tien brandweerautos", weightKg: 60000, emoji: "🚒", photo: "https://images.unsplash.com/photo-1559060017-445fb9722f2a?w=800&auto=format&fit=crop", desc: "Tien brandweerautos aan volume. Afdeling jou!" },
@@ -2778,7 +2780,7 @@
     ]},
     { minKg: 150000, maxKg: 999999999, options: [
       { name: "de International Space Station", weightKg: 420000, emoji: "🛸", photo: "https://images.unsplash.com/photo-1517976487492-5750f3195933?w=800&auto=format&fit=crop", desc: "Je hebt een ruimtestation aan volume getild. Je bent een kosmische kracht." },
-      { name: "de Eiffeltoren", weightKg: 7300000, emoji: "🗼", photo: "https://images.unsplash.com/photo-1543349689-9a4d426bee8e?w=800&auto=format&fit=crop", desc: "Een volledig icoon van staal aan volume - Paris pour toi!" },
+      { name: "de Eiffeltoren", weightKg: 7300000, emoji: "🗼", photo: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&auto=format&fit=crop", desc: "Een volledig icoon van staal aan volume - Paris pour toi!" },
       { name: "een vliegdekschip sectie", weightKg: 1000000, emoji: "⚓", photo: "https://images.unsplash.com/photo-1517976487492-5750f3195933?w=800&auto=format&fit=crop", desc: "Grootste oorlogsschip ter wereld aan volume - je bent een vloot!" },
       { name: "blauwe vinvis x2", weightKg: 300000, emoji: "🐳", photo: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&auto=format&fit=crop", desc: "Voorbij alles - het grootste dier is niet meer genoeg!" },
       { name: "een complete wolkenkrabber staalskelet", weightKg: 5000000, emoji: "🏙️", photo: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&auto=format&fit=crop", desc: "Wolkenkrabber-staal aan volume. Je raakt de wolken!" },
@@ -5280,74 +5282,13 @@
       slot.classList.add('animate-in');
     } else {
       slot.classList.remove('has-photo','animate-in');
-      const labels = { front: 'VOORKANT', back: 'ACHTERKANT' };
-      const paths = {
-        front: `
-          <!-- Hoofd -->
-          <circle cx="30" cy="12" r="8" fill="currentColor" opacity="0.9"/>
-          <!-- Nek -->
-          <rect x="28" y="20" width="4" height="3" fill="currentColor" opacity="0.85"/>
-          <!-- Borst & Buik -->
-          <path d="M 18 24 Q 30 22 42 24 L 42 55 Q 30 58 18 55 Z" fill="currentColor" opacity="0.8"/>
-          <!-- Borst animatie (highlights) -->
-          <g opacity="0.3">
-            <path d="M 22 28 Q 26 26 30 28 L 30 45 Q 26 46 22 45 Z" fill="none" stroke="currentColor" stroke-width="0.8"/>
-            <path d="M 30 28 Q 34 26 38 28 L 38 45 Q 34 46 30 45 Z" fill="none" stroke="currentColor" stroke-width="0.8"/>
-          </g>
-          <!-- Linker arm -->
-          <g>
-            <path d="M 18 26 L 8 50" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
-            <circle cx="8" cy="54" r="3" fill="currentColor" opacity="0.8"/>
-          </g>
-          <!-- Rechter arm -->
-          <g>
-            <path d="M 42 26 L 52 50" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
-            <circle cx="52" cy="54" r="3" fill="currentColor" opacity="0.8"/>
-          </g>
-          <!-- Linker been -->
-          <path d="M 24 56 L 22 105" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
-          <circle cx="22" cy="108" r="2.5" fill="currentColor" opacity="0.8"/>
-          <!-- Rechter been -->
-          <path d="M 36 56 L 38 105" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
-          <circle cx="38" cy="108" r="2.5" fill="currentColor" opacity="0.8"/>
-          <!-- Buik detail -->
-          <path d="M 28 50 L 32 50" stroke="currentColor" stroke-width="0.6" opacity="0.3"/>
-        `,
-        back: `
-          <!-- Hoofd -->
-          <circle cx="30" cy="12" r="8" fill="currentColor" opacity="0.9"/>
-          <!-- Nek -->
-          <rect x="28" y="20" width="4" height="3" fill="currentColor" opacity="0.85"/>
-          <!-- Rug (trapezoïd breder naar onderen) -->
-          <path d="M 16 24 Q 30 22 44 24 L 46 55 Q 30 58 14 55 Z" fill="currentColor" opacity="0.8"/>
-          <!-- Rug animatie (spieren highlight) -->
-          <g opacity="0.25">
-            <path d="M 24 30 Q 30 28 30 45" stroke="currentColor" stroke-width="1" fill="none"/>
-            <path d="M 20 35 L 24 50" stroke="currentColor" stroke-width="0.7" fill="none"/>
-            <path d="M 40 35 L 36 50" stroke="currentColor" stroke-width="0.7" fill="none"/>
-          </g>
-          <!-- Linker arm -->
-          <g>
-            <path d="M 16 26 L 4 50" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
-            <circle cx="4" cy="54" r="3" fill="currentColor" opacity="0.8"/>
-          </g>
-          <!-- Rechter arm -->
-          <g>
-            <path d="M 44 26 L 56 50" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
-            <circle cx="56" cy="54" r="3" fill="currentColor" opacity="0.8"/>
-          </g>
-          <!-- Linker been -->
-          <path d="M 24 56 L 22 105" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
-          <circle cx="22" cy="108" r="2.5" fill="currentColor" opacity="0.8"/>
-          <!-- Rechter been -->
-          <path d="M 36 56 L 38 105" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
-          <circle cx="38" cy="108" r="2.5" fill="currentColor" opacity="0.8"/>
-          <!-- Rug accent -->
-          <path d="M 30 35 L 30 50" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
-        `
+      const labels = { front: 'FOTO 1 (VOORKANT)', back: 'FOTO 2 (ACHTER/ZIJKANT)' };
+      const imgs = {
+        front: 'https://commons.wikimedia.org/wiki/Special:FilePath/Anterior%20View%20of%20Muscles.jpg?width=800',
+        back:  'https://commons.wikimedia.org/wiki/Special:FilePath/Posterior%20View%20of%20Muscles.jpg?width=800'
       };
       content.innerHTML = `
-        <svg viewBox="0 0 60 120" class="body-silhouet" fill="currentColor">${paths[side]}</svg>
+        <img src="${imgs[side]}" alt="Anatomie" style="width:100%; height:100%; object-fit:contain; filter:grayscale(100%); opacity:0.6;" />
         <div class="photo-slot-label">${labels[side]}</div>
         <div class="photo-slot-hint">Tik om te uploaden</div>
       `;
