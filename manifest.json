@@ -1,7 +1,7 @@
 ﻿{
   "name": "Overload",
   "short_name": "Overload",
-  "description": "Overload - Workout Tracker voor Amier Mahmoud",
+  "description": "Overload - Workout Tracker voor iedereen",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#060709",

@@ -1,5 +1,5 @@
-const CACHE = 'gymlog-v1';
-const FILES = ['./index.html', './manifest.json'];
+const CACHE = 'gymlog-v5';
+const FILES = ['./index.html', './manifest.json', './anatomie-spieren2.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
